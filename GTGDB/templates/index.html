@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <!-- This line blocks cross site scripting-->
+    <meta http-equiv="Content-Security-Policy" content="script-src'self';">
+
+    <title>GuessThe.Game DB</title>
+
+    <link rel="stylesheet" href="static/css/style.css" />
+    <link rel="manifest" href="static/manifest.json" />
+    <link rel="icon" type="image/x-icon" href="static/images/favicon.png">
+</head>
+
+<body>
+    
+    <h1 class="Banner">GuessThe.Game Database</h1>
+
+    <!-- Include a navigation menu -->
+    <nav>
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </nav>
+
+    <!-- This section will contain the page content -->
+    <main>
+        {% block content %}
+
+        <div class="container">
+
+            <p>Welcome to GuessThe.Game Database (aka. GTGDB). 
+            This website is dedicated to the hard working Year 12 SE students of 2024-2025. 
+            The last 5 minutes of class are always a flurry of excitement and hard work.
+            They open <a href="https://guessthe.game/">GuessThe.Game</a> and scream their suggestions at the host.
+            Let's start tracking their progress.
+            </p>
+
+        </div>
+
+        <br>
+
+        <table class="guess_table">
+
+            <thead>
+                <th>Date</th>
+                <th>User who guessed</th>
+                <th>Game</th>
+                <th>Score</th>
+            </thead>
+
+            <tbody>
+                {% for guess in guesses %}
+                <tr>
+                    <td>{{ guess['date'] }}</td>
+                    <td>{{ guess['username'] }}</td>
+                    <td>{{ guess['game'] }}</td>
+                    <td>{{ guess['score'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% endblock %}
+    </main>
+
+    <!-- This script will be for the service worker -->
+    <script src="static/js/app.js"></script>
+    
+</body>
+</html>
